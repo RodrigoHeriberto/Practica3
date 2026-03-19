@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="./css/popup.css" />
+    <link rel="stylesheet" href="./css/wonder.theme.css" />
+    <title data-i18n="extName"></title>
+  </head>
+  <body>
+    <div
+      id="loadingLayer"
+      class="d-flex justify-content-center align-items-center"
+    >
+      <div class="dot-loader" aria-label="Loading">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div id="informationLayer" class="d-none">
+      <div class="background-white" id="main">
+        <div class="header my-2.5">
+          <div class="d-flex z-index-40">
+            <div>
+              <img
+                alt="logo"
+                src="/popup/img/128.png"
+                id="popupLogo"
+                class="icon-logo d-flex pe-1 width-10"
+              />
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="text-lg">Ad Block Wonder</div>
+            </div>
+          </div>
+          <div class="d-flex">
+            <div class="pos-r ms-2 d-flex justify-content-center">
+              <!-- offMenu and offMenuIcon removed -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Ad blocker status on this site (shown even when paused) -->
+        <div
+          class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-3"
+        >
+          <div class="d-flex align-items-center text-md weight-7">
+            <div id="wbStatusIcon" class="d-flex me-2 icon-gradient"></div>
+            <span data-i18n="adBlockerStatusTitle"></span>
+          </div>
+          <div class="wb-status-seg" role="group">
+            <button
+              id="wbStatusPausedBtn"
+              type="button"
+              data-i18n="adStatusPaused"
+            ></button>
+            <button
+              id="wbStatusActiveBtn"
+              type="button"
+              data-i18n="adStatusActive"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Everything below is hidden when paused -->
+        <div id="wbActiveContent">
+          <div class="background-light-blue radius-1 mb-2.5 p-3">
+            <div
+              class="text-lg text-center mb-2"
+              data-i18n="adBlockedHeader"
+            ></div>
+            <div class="rainbow-circle-container">
+              <div class="rainbow-circle"></div>
+              <div class="circle-content">
+                <span id="adsBlockCount" class="ads-block-count">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div
+              class="text-lg text-center mb-2"
+              style="margin-bottom: 0.25rem"
+            >
+              Filter applied on this site
+            </div>
+            <label class="toggle-big">
+              <input type="checkbox" id="filteringModeCheckbox" />
+              <span
+                class="toggle"
+                data-i18n-toggle="filteringModeBasic:filteringModeSuper"
+              >
+                <span class="switch"></span>
+              </span>
+            </label>
+          </div>
+          <div class="d-flex justify-content-between mb-2.5">
+            <div
+              class="radius-1 pos-r me-2.5 width-100p background-light-blue weight-5"
+            >
+              <div
+                data-icon="time"
+                class="statics-icon icon-gradient background-white"
+              ></div>
+              <p
+                class="text-center mt-3 mb-0 text-xs color-disable"
+                data-i18n="timeSavedTitle"
+              ></p>
+              <p class="text-center mt-0 mb-1 text-md">
+                <span id="timeDuration">-</span>
+              </p>
+            </div>
+            <div
+              class="radius-1 pos-r me-2.5 width-100p background-light-blue weight-5"
+            >
+              <div
+                data-icon="data"
+                class="statics-icon icon-gradient background-white"
+              ></div>
+              <p
+                class="text-center mt-3 mb-0 text-xs color-disable"
+                data-i18n="dataSavedTitle"
+              ></p>
+              <p class="text-center mt-0 mb-1 text-md">
+                <span id="dataSaved">-</span>
+              </p>
+            </div>
+            <div
+              class="radius-1 pos-r width-100p background-light-blue weight-5"
+            >
+              <div
+                data-icon="speed"
+                class="statics-icon icon-gradient background-white"
+              ></div>
+              <p
+                class="text-center mt-3 mb-0 text-xs color-disable"
+                data-i18n="loadFasterTitle"
+              ></p>
+              <p class="text-center mt-0 mb-1 text-md">
+                <span id="loadFasterPercent">-</span>
+              </p>
+            </div>
+          </div>
+          <div>
+            <div
+              class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <div
+                  data-icon="language"
+                  class="d-flex width-4 me-2 icon-gradient"
+                ></div>
+                <span data-i18n="optionBlockLocalRules"></span>
+              </div>
+              <label class="toggle-mobile d-flex">
+                <input type="checkbox" id="optionBlockLocal" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch"
+                  ><span class="switch"></span
+                ></span>
+              </label>
+            </div>
+            <div
+              class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <div
+                  data-icon="element"
+                  class="d-flex width-4 me-2 icon-gradient"
+                ></div>
+                <span data-i18n="optionBlockTracker"></span>
+              </div>
+              <label class="toggle-mobile d-flex">
+                <input type="checkbox" id="optionBlockTracker" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch"
+                  ><span class="switch"></span
+                ></span>
+              </label>
+            </div>
+            <div
+              class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <div
+                  data-icon="phishing"
+                  class="d-flex width-4 me-2 icon-gradient"
+                ></div>
+                <span data-i18n="optionPhishingWarning"></span>
+              </div>
+              <label class="toggle-mobile d-flex">
+                <input type="checkbox" id="optionPhishingWarning" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch"
+                  ><span class="switch"></span
+                ></span>
+              </label>
+            </div>
+            <div
+              class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <div
+                  data-icon="cookie"
+                  class="d-flex width-4 me-2 icon-gradient"
+                ></div>
+                <span data-i18n="optionPopupsCookie"></span>
+              </div>
+              <label class="toggle-mobile d-flex">
+                <input type="checkbox" id="optionPopupsCookie" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch"
+                  ><span class="switch"></span
+                ></span>
+              </label>
+            </div>
+            <div
+              class="radius-full py-2 d-flex justify-content-between background-light-blue px-2 mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <div
+                  data-icon="like"
+                  class="d-flex width-4 me-2 icon-gradient"
+                ></div>
+                <span data-i18n="optionPopupsSocial"></span>
+              </div>
+              <label class="toggle-mobile d-flex">
+                <input type="checkbox" id="optionPopupsSocial" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch"
+                  ><span class="switch"></span
+                ></span>
+              </label>
+            </div>
+          </div>
+          <!-- === Global options (new) === -->
+          <div
+            class="text-lg text-center mb-2"
+            style="margin-bottom: 0.25rem; margin-top: 0.25rem"
+          >
+            Global options
+          </div>
+          <div
+            class="background-light-blue radius-1 mb-2.5 p-3"
+            id="globalOptionsCard"
+          >
+            <!-- Never show toast toggle -->
+            <div
+              class="d-flex justify-content-between align-items-center mb-2.5"
+            >
+              <div class="d-flex align-items-center text-md weight-7">
+                <span>Never show toast</span>
+              </div>
+              <label class="toggle-mobile d-flex" style="margin: 0">
+                <input type="checkbox" id="wbNeverToastToggle" />
+                <span class="toggle" data-i18n-toggle="onSwitch:offSwitch">
+                  <span class="switch"></span>
+                </span>
+              </label>
+            </div>
+
+            <hr class="hr-horizontal" />
+
+            <!-- Allowlist listing -->
+            <div class="text-md weight-7 mb-1">Always-allowed domains</div>
+            <div id="wbAllowList" class="d-flex flex-column gap-1"></div>
+            <div id="wbAllowEmpty" class="text-sm color-disable mt-1 d-none">
+              No domains yet.
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="disableLayer"
+          class="opaque-layer z-index-30 text-xl2 text-center d-none"
+        >
+          <div class="opaque-layer-content" dir="auto">
+            <span data-i18n="notWorking"></span> &#128148;
+          </div>
+        </div>
+        <div id="offLayer" class="opaque-layer z-index-50 d-none">
+          <div class="opaque-layer-content">
+            <div
+              id="offLayerIcon"
+              data-icon="off"
+              class="icon-disable pointer"
+            ></div>
+            <p id="offTimer" class="text-center text-lg my-0 color-disable">
+              00:00:00
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./js/utils.js"></script>
+    <script src="./js/dom.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/icon.js"></script>
+    <script src="./js/popup.js"></script>
+  </body>
+</html>

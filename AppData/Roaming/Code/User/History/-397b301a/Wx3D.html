@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platero es gay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Orbitron:wght@500&family=Open+Sans&family=Poppins:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(to bottom, #355e4d);
+      color: #e2ecf6;
+      overflow-x: hidden;
+      line-height: 1.1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex; /* Flexbox para layout */
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .main-container {
+      flex: 1; /* Toma todo el espacio disponible */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+    header {
+      background: #0B3D2E;
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    header img {
+      position: absolute;
+      left: 20px;
+      top: 10px;
+      height: 70px;
+      transition: transform 0.3s;
+    }
+
+    header img:hover {
+      transform: scale(1.1);
+    }
+
+    header h1 {
+      font-family: 'Rockwell';
+      font-size: 3.0em;
+      margin: 0;
+      color: #ffff;
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #49836b;
+      margin-top: 8px;
+    }
+
+    /* INFO TEXTO */
+    .info-libro {
+      max-width: 900px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+      font-size: 1.15em;
+      color: #c6d4e1;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .info-libro p {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #e2ecf6;
+    }
+
+    /* GALERIA */
+    .galeria {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 40px 35px;
+      padding: 0 20px;
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      perspective: 1200px;
+      height: 320px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* INNER (GIRABLE) */
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      transform-style: preserve-3d;
+      transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 2px solid #0b3d2f;
+      background: #0B3D2E;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* GIRAR LA CARTA AL HACER HOVER */
+    .card:hover .inner,
+    .card.active .inner {
+      transform: rotateY(180deg);
+      border-color: #0b3d2f;
+    }
+
+    /* FRONT & BACK CARDS */
+    .front, .back {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+      color: #e2ecf6;
+      box-sizing: border-box;
+    }
+
+    /* FRONT */
+    .front img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 160px;
+      box-shadow: 0 0 8px #000;
+    }
+
+    .front h3 {
+      font-family: 'Poppins', sans-serif;
+      margin: 0 0 10px;
+      font-size: 1.5em;
+      color: #ffffff;
+      text-shadow: 0 0 5px #49836b;
+      user-select: none;
+    }
+
+    .front p {
+      font-size: 1em;
+      color: #c6d4e1;
+      flex-grow: 1;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* BACK */
+    .back {
+      background: #0B3D2E;
+      transform: rotateY(180deg);
+      text-align: center;
+      padding-top: 40px;
+      font-size: 1.05em;
+      color: #aac6df;
+      font-style: italic;
+      box-shadow: inset 0 0 20px #355e4d;
+      user-select: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0B3D2E;
+      text-align: center;
+      padding: 20px;
+      color: #9cb5cf;
+      font-size: 0.95em;
+      margin-top: 10px;
+      user-select: none;
+    }
+
+    footer .instagram-icon {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    footer .instagram-icon:hover {
+      transform: translateY(-5px);
+    }
+
+    /* BOTÓN VOLVER ARRIBA */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0B3D2E;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5em;
+      display: none;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s;
+    }
+
+    .back-to-top:hover {
+      background: #49836b;
+    }
+
+    /* BANNER PUBLICITARIO */
+    .banner {
+      width: 300px;
+      height: 100%;
+      background-color: #fff;
+      margin-left: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 20px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5em;
+      }
+
+      header p {
+        font-size: 1em;
+      }
+
+      .info-libro {
+        font-size: 1em;
+      }
+
+      .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .front h3 {
+        font-size: 1.3em;
+      }
+
+      .back {
+        font-size: 0.95em;
+      }
+
+      .banner {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+
+      .info-libro {
+        font-size: 0.9em;
+      }
+
+      .front h3 {
+        font-size: 1.2em;
+      }
+
+      .back {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <header>
+      <img src="IMAGENES/logo verde.jpg" alt="Logo" />
+      <h1>Drew & Moss</h1>
+      <p>“Donde la naturaleza toca tu piel.”</p>
+    </header>
+
+    <section class="info-libro">
+      <p>Si te gustó alguno de nuestros productos, ¡puedes pedirlo a través de nuestra página de Instagram!</p>
+    </section>
+
+    <section class="galeria" aria-label="Galería de jabones">
+      <!--

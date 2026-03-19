@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platero es gay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Orbitron:wght@500&family=Open+Sans&family=Poppins:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(to bottom, #355e4d);
+      color: #e2ecf6;
+      overflow-x: hidden;
+      line-height: 1.1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* HEADER */
+    header {
+      background: #0B3D2E;
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+
+    header img {
+      position: absolute;
+      left: 20px;
+      top: 10px;
+      height: 70px;
+      transition: transform 0.3s;
+    }
+
+    header img:hover {
+      transform: scale(1.1);
+    }
+
+    header h1 {
+      font-family: 'Rockwell';
+      font-size: 3.0em;
+      margin: 0;
+      color: #ffff;
+    }
+
+    header p {
+      font-size: 1.1em;
+      color: #49836b;
+      margin-top: 8px;
+    }
+
+    /* INFO TEXTO */
+    .info-libro {
+      max-width: 900px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+      font-size: 1.15em;
+      color: #c6d4e1;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .info-libro p {
+      margin-top: 20px;
+      font-size: 1.1em;
+      color: #e2ecf6;
+    }
+
+    /* GALERIA */
+    .galeria {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 40px 35px;
+      padding: 0 20px;
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      perspective: 1200px;
+      height: 320px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* INNER (GIRABLE) */
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      transform-style: preserve-3d;
+      transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 2px solid #0b3d2f;
+      background: #0B3D2E;
+      user-select: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* GIRAR LA CARTA AL HACER HOVER */
+    .card:hover .inner,
+    .card.active .inner {
+      transform: rotateY(180deg);
+      border-color: #0b3d2f;
+    }
+
+    /* FRONT & BACK CARDS */
+    .front, .back {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+      color: #e2ecf6;
+      box-sizing: border-box;
+    }
+
+    /* FRONT */
+    .front img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 160px;
+      box-shadow: 0 0 8px #000;
+    }
+
+    .front h3 {
+      font-family: 'Poppins', sans-serif;
+      margin: 0 0 10px;
+      font-size: 1.5em;
+      color: #498349;
+      text-shadow: 0 0 5px #49836b;
+      user-select: none;
+    }
+
+    .front p {
+      font-size: 1em;
+      color: #c6d4e1;
+      flex-grow: 1;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* BACK */
+    .back {
+      background: #0B3D2E;
+      transform: rotateY(180deg);
+      text-align: center;
+      padding-top: 40px;
+      font-size: 1.05em;
+      color: #aac6df;
+      font-style: italic;
+      box-shadow: inset 0 0 20px #355e4d;
+      user-select: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0B3D2E;
+      text-align: center;
+      padding: 20px;
+      color: #9cb5cf;
+      font-size: 0.95em;
+      margin-top: 10px;
+      user-select: none;
+    }
+
+    footer .instagram-icon {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    footer .instagram-icon:hover {
+      transform: translateY(-5px);
+    }
+
+    /* BOTÓN VOLVER ARRIBA */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0B3D2E;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5em;
+      display: none;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s;
+    }
+
+    .back-to-top:hover {
+      background: #49836b;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5em;
+      }
+
+      header p {
+        font-size: 1em;
+      }
+
+      .info-libro {
+        font-size: 1em;
+      }
+
+      .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+
+      .front h3 {
+        font-size: 1.3em;
+      }
+
+      .back {
+        font-size: 0.95em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+
+      .info-libro {
+        font-size: 0.9em;
+      }
+
+      .front h3 {
+        font-size: 1.2em;
+      }
+
+      .back {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="IMAGENES/logo verde.jpg" alt="Logo" />
+    <h1>Drew & Moss</h1>
+    <p>“Donde la naturaleza toca tu piel.”</p>
+  </header>
+
+  <section class="info-libro">
+      <p>Si te gustó alguno de nuestros productos, ¡puedes pedirlo a través de nuestra página de Instagram!</p>
+  </section>
+
+  <section class="galeria" aria-label="Galería de jabones">
+    <!-- 9 CARTAS CON IMÁGENES Y DESCRIPCIÓN -->
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon1.jpg" alt="Jabon1" />
+          <h3>Jabon Natural</h3>
+          <p>Hecho a mano con ingredientes naturales.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón natural.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon2.jpg" alt="Jabon2" />
+          <h3>Jabon Zote</h3>
+          <p>Ideal para limpieza profunda.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón Zote.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon3.jpg" alt="Jabon3" />
+          <h3>Jabon Blanco</h3>
+          <p>Suave y delicado para la piel.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón blanco.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon4.jpg" alt="Jabon4" />
+          <h3>Jabon Negro</h3>
+          <p>Exfoliante y revitalizante.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón negro.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon5.jpg" alt="Jabon5" />
+          <h3>Jabon Aromático</h3>
+          <p>Con fragancias naturales.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón aromático.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon6.jpg" alt="Jabon6" />
+          <h3>Jabon de Avena</h3>
+          <p>Suave y nutritivo para la piel.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón de avena.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon7.jpg" alt="Jabon7" />
+          <h3>Jabon de Oliva</h3>
+          <p>Hidratante y reparador.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón de oliva.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon8.jpg" alt="Jabon8" />
+          <h3>Jabon Exfoliante</h3>
+          <p>Ideal para pieles secas.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón exfoliante.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon9.jpg" alt="Jabon9" />
+          <h3>Jabon de Coco</h3>
+          <p>Nutritivo y fragante.</p>
+        </div>
+        <div class="back">
+          <p>Descripción detallada del jabón de coco.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Conéctate con nosotros en Instagram</p>
+    <a href="https://www.instagram.com/drewmoss_sv/" target="_blank">
+      <img src="IMAGENES/insta.png" alt="Instagram" class="instagram-icon" /> <!-- Asegúrate de tener el icono en esta ruta -->
+    </a>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">&#8679;</button> <!-- Botón Volver Arriba -->
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+
+    // Animación de carga para las cartas
+    window.addEventListener('load', () => {
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, index * 100); // Aumenta el tiempo para cada carta
+      });
+    });
+
+    // Efecto de girar las cartas
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('active');
+        }
+      });
+    });
+
+    // Botón Volver Arriba
+    const backToTopButton = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.style.display = 'block';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>

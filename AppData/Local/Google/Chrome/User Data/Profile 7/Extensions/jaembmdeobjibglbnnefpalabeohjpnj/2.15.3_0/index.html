@@ -1,0 +1,115 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Audacity web integrator with Telegram</title>
+
+        <link rel="stylesheet" type="text/css" href="css/jquery-ui.css">
+		<script type="text/javascript" src="js/jquery.min.js"></script>
+		<script type="text/javascript" src="js/jquery-ui.min.js"></script>
+		<link rel="stylesheet" type="text/css" href="css/elfinder.min.css">
+		<link rel="stylesheet" type="text/css" href="css/theme.css">
+		<link rel="stylesheet" type="text/css" href="styles.css">
+		<script type="text/javascript" src="js/elfinder.min.js"></script>
+
+
+    
+</head>
+
+
+<body>
+    <h3 style="text-align: center; color:#fff; background: #0098cc; padding: 2px 10px 2px 10px; margin-top: 0px;">Audacity</h3>
+    <div id="loadingx" style="display: none; text-align: center;">
+        <h2>IMPORTANT:</h2>
+        <p style="margin: 10px 20px 10px 20px"></p>
+        <p style="margin: 10px 20px 10px 20px">Please wait, your program is loading ... </p>
+        <img src="img/spinner.gif" />
+        <p style="margin: 10px 20px 10px 20px"></p>
+    </div>
+    <div id="allx" style="width: 100%; background: #fff;">
+        <div style="display: block; height: 60px; width: 100%; background: #fff;">
+            
+             <ul class="btns" style="float: left; width: 18%;">
+                <li id="detection">
+                  <a href="#"  >
+                    <img src="detection-32.png" width="32" height="32">
+                    <span class="label">
+                      Audio files
+                    </span>
+                  </a>
+                </li>
+                  
+                  
+               </ul>
+            
+              <ul class="btns" style="float: left; width: 21%;">
+                <li id="resetaccountx">
+                  <a href="#"  >
+                    <img src="docs-32.png" width="32" height="32">
+                    <span class="label">
+                      Run Audacity
+                    </span>
+                  </a>
+                </li>
+                  
+                  
+               </ul>
+            <ul class="btns" style="float: left; width: 18%;">
+                    <li id="files">
+                  <a href="#" target="_blank">
+                    <img src="files-32.png" width="32" height="32">
+                    <span class="label">
+                      File Manager
+                    </span>
+                  </a>
+                </li>
+            </ul>
+            
+            <ul class="btns" style="float: left; width: 18%;">
+                    <li id="fullscreen">
+                  <a href="#" target="_blank">
+                    <img src="fullscreen.jpg" width="32" height="32">
+                    <span class="label">
+                      Full screen 
+                    </span>
+                  </a>
+                </li>
+            </ul>
+  
+            <ul class="btns" style="float: left; width: 20%; margin-top: 10px;">
+                    <li id="offidocscloudcheck">
+                        <input type="checkbox" id="offidocscloud"  /> 
+                        <span class="label">
+                            Detect files
+                        </span>
+                    </li>
+            </ul>
+            
+        </div>
+         
+        <div id="listfilesx" style="background: #dddddd; padding-left: 20px; margin-right: 0px; font-size: 18px; min-height: 450px; width: 100%; overflow-y: hidden;"> 
+        </div>
+        
+        
+        <div id="loginx" style="display: none;  margin-left: 0px; margin-right: 0px; height: 550px; width: 100%; overflow-y: hidden;">
+             <iframe id="login_banner" src="" width="100%" height="100%"></iframe>  
+        </div>
+        
+        <div id="elfinder0" style="display: none; background: #ccc; ">
+            <p style="font-size: 19px; padding: 10px 30px;">Important: <br>After using Audacity, <br>Click in "Mouse->button right->Reload" to see any new audio file created/modified</p>
+        </div>
+        <div id="elfinder"></div>
+        
+        
+    </div>
+  <br>
+  <div id="status">
+  </div>
+  <script src="popup.js"></script>
+    
+    <div id="console">
+	
+</div>
+    </body>
+</html>
+

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Narnia - Invierno Mágico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(to bottom, #091321, #243447);
+      color: #ffffff;
+    }
+
+    header {
+      background: #0e1d2e;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 {
+      font-family: 'Uncial Antiqua', cursive;
+      font-size: 3.5em;
+      margin: 0;
+      color: #e0eaf8;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #c6d4e1;
+    }
+
+    /* Comentado por pruebas, puede estar tapando todo
+    .snow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      background: url('https://i.imgur.com/6NkJz2U.png') repeat top center;
+      animation: snow 20s linear infinite;
+      opacity: 0.4;
+    }
+    */
+
+    @keyframes snow {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 1000px; }
+    }
+
+    .hero {
+      background: url('https://i.imgur.com/gdPdAeK.jpg') center/cover no-repeat;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero h2 {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 20px 30px;
+      border-radius: 12px;
+      font-size: 2.3em;
+      font-family: 'Uncial Antiqua', cursive;
+      color: #f0f6ff;
+    }
+
+    .section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section h2 {
+      font-family: 'Uncial Antiqua', cursive;
+      font-size: 2.5em;
+      color: #d6e6f2;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .section p {
+      font-size: 1.2em;
+      text-align: center;
+      color: #e2ecf6;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #112233;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      color: #e2ecf6;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .interactivo {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .interactivo button {
+      background-color: #517ea5;
+      border: none;
+      padding: 15px 30px;
+      margin: 15px;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .interactivo button:hover {
+      background-color: #395e7a;
+    }
+
+    footer {
+      background-color: #0c1a28;
+      text-align: center;
+      padding: 25px;
+      color: #9cb5cf;
+      font-size: 0.95em;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Las Crónicas de Narnia</h1>
+    <p>“Siempre invierno, pero nunca Navidad.”</p>
+    <!-- <div class="snow"></div> -->
+  </header>
+
+  <section class="hero">
+    <h2>Descubre la magia al otro lado del ropero</h2>
+  </section>
+
+  <section class="section">
+    <h2>Un Reino Hechizado</h2>
+    <p>Narnia es un mundo de criaturas mágicas, árboles que susurran, y un invierno eterno bajo el dominio de la Bruja Blanca. Pero aún en la oscuridad, Aslan ruge con esperanza.</p>
+  </section>
+
+  <section class="section">
+    <h2>Personajes del Invierno</h2>
+    <div class="galeria">
+
+      <div class="card">
+        <img src="https://i.imgur.com/hwP9t4e.jpg" alt="Aslan">
+        <h3>Aslan</h3>
+        <p>El león noble y sabio, símbolo de esperanza, valentía y redención.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/hbmEFvu.jpg" alt="Bruja Blanca">
+        <h3>La Bruja Blanca</h3>
+        <p>La fría y poderosa hechicera que impone un invierno sin fin.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/j53k4Fr.jpg" alt="Mr. Tumnus">
+        <h3>Mr. Tumnus</h3>
+        <p>El fauno amable que arriesga su vida por proteger a los niños.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/NBqgUis.jpg" alt="Lucy Pevensie">
+        <h3>Lucy Pevensie</h3>
+        <p>La primera en descubrir Narnia. Su fe y bondad abren caminos de esperanza.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/xSO0iRx.jpg" alt="Edmund Pevensie">
+        <h3>Edmund Pevensie</h3>
+        <p>Engañado por la Bruja, pero redimido por Aslan. Un viaje de transformación.</p>
+      </div>
+
+      <div class="card">
+        <img src="https://i.imgur.com/hcyX5Tw.jpg" alt="Maugrim">
+        <h3>Maugrim</h3>
+        <p>El temido lobo de la Bruja Blanca, símbolo de vigilancia y terror en el bosque.</p>
+      </div>
+
+    </div>
+  </section>
+
+ <section class="section interactivo">
+  <h2>¿A qué lado del ropero perteneces?</h2>
+  
+  <button onclick="alert('Has elegido el camino del valor con Aslan 🦁')">Seguir a Aslan</button>
+  
+  <button onclick="alert('Has sido congelado por la Bruja Blanca 🧊')">Servir a la Bruja Blanca</button>
+  
+  <button onclick="alert('Los faunos te dan la bienvenida con té y esperanza ☕')">Unirte a los faunos</button>
+  
+  <button onclick="alert('Maugrim te entrena para patrullar la noche 🐺')">Aliarte con Maugrim</button>
+  
+  <button onclick="alert('Te aventuras con Lucy a través del bosque encantado 👧')">Explorar con Lucy</button>
+  
+  <button onclick="alert('Como Edmund, eliges el perdón y la redención 🙏')">Redimirte como Edmund</button>
+</section>

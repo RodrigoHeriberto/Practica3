@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La selecta de Influencers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Orbitron:wght@500&family=Open+Sans&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(to bottom, #355e4d);
+      color: #e2ecf6;
+      overflow-x: hidden;
+      line-height: 1.1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* HEADER */
+    header {
+      background: #0B3D2E;
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+
+    header h1 {
+      font-family: 'Rockwell';
+      font-size: 3.0em;
+      margin: 0;
+      color: #ffff;
+      
+
+    }
+
+
+    header p {
+      font-size: 1.1em;
+      color: #49836b;
+      margin-top: 8px;
+    }
+
+    /* HERO */
+    .hero {
+      background: url('https://i.imgur.com/gdPdAeK.jpg') center/cover no-repeat;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h2 {
+      font-family: 'Uncial Antiqua', cursive;
+      font-size: 2em;
+      color: #d6e6f2;
+      max-width: 700px;
+      line-height: 1.3;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    /* INFO TEXTO */
+    .info-libro {
+      max-width: 900px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+      font-size: 1.15em;
+      color: #c6d4e1;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* GALERIA */
+    .galeria {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+      gap: 40px 35px;
+      padding: 0 20px;
+    }
+
+    /* CARD CONTAINER */
+    .card {
+      perspective: 1200px;
+      height: 320px;
+    }
+
+    /* INNER (GIRABLE) */
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      transform-style: preserve-3d;
+      transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 2px solid #0b3d2f;
+      
+      background: #0B3D2E;
+      user-select: none;
+    }
+    /* GIRAR LA CARTA AL HACER HOVER */
+    .card:hover .inner,
+    .card.active .inner {
+      transform: rotateY(180deg);
+      border-color: #0b3d2f;
+      
+    }
+
+    /* FRONT & BACK CARDS */
+    .front, .back {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+      color: #e2ecf6;
+      box-sizing: border-box;
+    }
+
+    /* FRONT */
+    .front img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      flex-shrink: 0;
+      object-fit: cover;
+      height: 160px;
+      box-shadow:
+        0 0 8px #000;
+    }
+
+    .front h3 {
+      font-family: 'Uncial Antiqua', cursive;
+      margin: 0 0 10px;
+      font-size: 1.5em;
+      color: #ffffff;
+      text-shadow: 0 0 5px #7f9fff;
+      user-select: none;
+    }
+
+    .front p {
+      font-size: 1em;
+      color: #c6d4e1;
+      flex-grow: 1;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* BACK */
+    .back {
+      background: #0B3D2E;
+      transform: rotateY(180deg);
+      text-align: center;
+      padding-top: 40px;
+      font-size: 1.05em;
+      color: #aac6df;
+      font-style: italic;
+      box-shadow:
+        inset 0 0 20px #355e4d;
+      user-select: none;
+    }
+
+    /* INTERACTIVO (BOTONES) */
+    .interactivo {
+      text-align: center;
+      margin: 40px 20px 80px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px 12px;
+      /* Cambiar dirección para fila */
+      flex-direction: row;
+      /* Forzar que los botones se agrupen en filas */
+      max-width: 480px; /* ancho máximo para 3 botones de 140px + gaps */
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .interactivo button {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      background: #0ff;
+      border: none;
+      color: #000;
+      width: 140px;      /* Ancho fijo para todos */
+      height: 100px;     /* Alto fijo para todos */
+      border-radius: 30px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      box-shadow: 0 0 8px #0ff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 15px;
+      user-select: none;
+      white-space: normal; /* Para que el texto pueda romper línea */
+      line-height: 1.2;
+      flex-shrink: 0; /* Evita que los botones se reduzcan */
+    }
+
+    .interactivo button:hover {
+      background: linear-gradient(135deg, #7f9fff 0%, #a3cfff 100%);
+      box-shadow:
+        0 0 15px #a3cfff,
+        0 0 30px #a3cfff;
+      transform: translateY(-3px);
+    }
+
+    .interactivo label {
+      font-family: 'Uncial Antiqua', cursive;
+      font-size: 1.5rem;
+      color: #a3cfff;
+      margin-bottom: 12px;
+      text-shadow:
+        0 0 7px #7f9fff;
+      user-select: none;
+      width: 100%;
+      text-align: center;
+    }
+    #resultado {
+      max-width: 600px;
+      margin: 30px auto 0;
+      padding: 20px;
+      background: rgba(20,40,70,0.6);
+      border-radius: 12px;
+      color: #d6e6f2;
+      box-shadow: 0 0 20px #7f9fff;
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-align: center;
+      user-select: text;
+    }
+
+    #resultado img {
+      max-width: 250px;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 0 12px #7f9fff;
+    }
+
+    /* SABIAS QUE */
+    .footer-extra {
+      background-color: #08121d;
+      color: #aac6df;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-extra h3 {
+      font-family: 'Uncial Antiqua', cursive;
+      margin-bottom: 10px;
+      font-size: 1.7em;
+      color: #a3cfff;
+      text-shadow:
+        0 0 7px #7f9fff;
+    }
+
+    .footer-extra p {
+      margin: 5px 0;
+      font-size: 1.1em;
+      line-height: 1.4;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      user-select: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0B3D2E;
+      text-align: center;
+      padding: 20px;
+      color: #9cb5cf;
+      font-size: 0.95em;
+      margin-top: 10px;
+      user-select: none;
+    }
+
+    /* MEDIA QUERIES */
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.8em;
+      }
+      .hero h2 {
+        font-size: 1.5em;
+      }
+      .interactivo button {
+        font-size: 1em;
+        padding: 12px 24px;
+        margin: 8px;
+      }
+      .galeria {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Drew & Moss</h1>
+    <p>“Donde la naturaleza toca tu piel.”</p>
+  </header>
+
+  <section class="hero">
+    <h2></h2>
+  </section>
+
+  <section class="info-libro">
+    <p>
+    </p>
+  </section>
+
+  <section class="galeria" aria-label="Galería de jabones">
+    <!-- 9 CARTAS CON IMÁGENES Y DESCRIPCIÓN -->
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon1.jpg" alt="Jabon1" />
+          <h3>Jabon Chiquito</h3>
+          <p>La más joven y valiente, descubridora de Narnia.</p>
+        </div>
+        <div class="back">
+          <p>Lucy es conocida por su inocencia y fe inquebrantable, siendo la primera en conocer a Aslan y creer en el poder del bien.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon2.jpg" alt="Jabon2" />
+          <h3>Jabon Zote</h3>
+          <p>Bueno para lavarte ese perrote</p>
+        </div>
+        <div class="back">
+          <p>Edmund inicia como antagonista, pero su cambio demuestra el poder del perdón y la transformación.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/jabon3.avif" alt="Jabon3" />
+          <h3>Jabon Blanco</h3>
+          <p></p>
+        </div>
+        <div class="back">
+          <p>Susan representa la sabiduría y la cautela, siendo una figura maternal y fuerte en Narnia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/negro.webp" alt="Jabon4" />
+          <h3>Jabon Negro</h3>
+          <p>Mia Khalifa</p>
+        </div>
+        <div class="back">
+          <p>Peter demuestra coraje y honor como el Alto Rey de Narnia en la lucha contra el mal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/meshi.jpg" alt="Jabon5" />
+          <h3>Jabon</h3>
+          <p>On Fire</p>
+        </div>
+        <div class="back">
+          <p></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/yanira.jpg" alt="Jabon6" />
+          <h3>Bruja Negra</h3>
+          <p>.</p>
+        </div>
+        <div class="back">
+          <p>Su tiranía representa la oscuridad y el mal que los héroes deben derrotar para restaurar la paz.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/" alt="Jabon7" />
+          <h3>Mr. Tumnus</h3>
+          <p>El fauno amable y primer amigo en Narnia.</p>
+        </div>
+        <div class="back">
+          <p>Su valentía al ayudar a Lucy marca un punto de esperanza en la lucha contra la Bruja Blanca.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/" alt="Jabon8" />
+          <h3>Rey Caspian</h3>
+          <p>Joven rey que restablece la grandeza de Narnia.</p>
+        </div>
+        <div class="back">
+          <p>Su liderazgo trae un nuevo amanecer y aventuras épicas en los mares de Narnia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" tabindex="0">
+      <div class="inner">
+        <div class="front">
+          <img src="IMAGENES/" alt="Jabon9" />
+          <h3>Reepicheep</h3>
+          <p>El valiente ratón caballero.</p>
+        </div>
+        <div class="back">
+          <p>Jadis es la antagonista principal que impone un invierno sin fin sobre Narnia, simbolizando la opresión y el mal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="interactivo" aria-label="Botones para mostrar información de personajes">
+    <label for="elecciones">¿Qué camino eliges?</label>
+    <button onclick="mostrarInfo(0)">Lucy</button>
+    <button onclick="mostrarInfo(1)">Edmund</button>
+    <button onclick="mostrarInfo(2)">Susan</button>
+    <button onclick="mostrarInfo(3)">Peter</button>
+    <button onclick="mostrarInfo(4)">Aslan</button>
+    <button onclick="mostrarInfo(5)">Bruja Blanca</button>
+    <button onclick="mostrarInfo(6)">Mr. Tumnus</button>
+    <button onclick="mostrarInfo(7)">Rey Caspian</button>
+    <button onclick="mostrarInfo(8)">Jadis</button>
+
+    <div id="resultado" aria-live="polite" aria-atomic="true"></div>
+  </section>
+
+  <section class="footer-extra">
+    <h3>¿Sabías qué?</h3>
+    <p>
+      C.S. Lewis se inspiró en la mitología nórdica y en su experiencia personal para crear Narnia. Además, el mundo de Narnia aparece en siete libros, pero originalmente fue pensado como una sola historia.
+    </p>
+  </section>
+
+  <footer>
+    <p>Las Crónicas de Narnia</p>
+  </footer>
+
+  <script>
+    const personajes = [
+      {
+        nombre: "Lucy Pevensie",
+        descripcion: "La más joven y valiente, descubridora de Narnia.",
+        imagen: "IMAGENES/lucy.webp",
+        detalle: "Lucy es conocida por su inocencia y fe inquebrantable, siendo la primera en conocer a Aslan y creer en el poder del bien."
+      },
+      {
+        nombre: "Edmund Pevensie",
+        descripcion: "Hermano mayor, que aprende sobre redención.",
+        imagen: "IMAGENES/edmun.jpg",
+        detalle: "Edmund inicia como antagonista, pero su cambio demuestra el poder del perdón y la transformación."
+      },
+      {
+        nombre: "Susan Pevensie",
+        descripcion: "La hermana mayor, prudente y protectora.",
+        imagen: "https://i.imgur.com/06x8lAa.jpg",
+        detalle: "Susan representa la sabiduría y la cautela, siendo una figura maternal y fuerte en Narnia."
+      },
+      {
+        nombre: "Peter Pevensie",
+        descripcion: "El hermano mayor y líder valiente.",
+        imagen: "https://i.imgur.com/cy6fQHs.jpg",
+        detalle: "Peter demuestra coraje y honor como el Alto Rey de Narnia en la lucha contra el mal."
+      },
+      {
+        nombre: "Aslan",
+        descripcion: "El gran león y símbolo de esperanza.",
+        imagen: "https://i.imgur.com/Fd7bMVn.jpg",
+        detalle: "Aslan representa la fuerza del bien, guía y protector de Narnia, con poder y sabiduría infinitos."
+      },
+      {
+        nombre: "Bruja Blanca",
+        descripcion: "La malvada reina que trae invierno eterno.",
+        imagen: "https://i.imgur.com/6AqfRDa.jpg",
+        detalle: "Su tiranía representa la oscuridad y el mal que los héroes deben derrotar para restaurar la paz."
+      },
+      {
+        nombre: "Mr. Tumnus",
+        descripcion: "El fauno amable y primer amigo en Narnia.",
+        imagen: "https://i.imgur.com/OvXsZvX.jpg",
+        detalle: "Su valentía al ayudar a Lucy marca un punto de esperanza en la lucha contra la Bruja Blanca."
+      },
+      {
+        nombre: "Rey Caspian",
+        descripcion: "Joven rey que restablece la grandeza de Narnia.",
+        imagen: "https://i.imgur.com/cF6YVbB.jpg",
+        detalle: "Su liderazgo trae un nuevo amanecer y aventuras épicas en los mares de Narnia."
+      },
+      {
+        nombre: "Jadis",
+        descripcion: "También conocida como la Bruja Blanca, reina de invierno eterno.",
+        imagen: "https://i.imgur.com/LzKG2Ke.jpg",
+        detalle: "Jadis es la antagonista principal que impone un invierno sin fin sobre Narnia, simbolizando la opresión y el mal."
+      }
+    ];
+
+    const resultado = document.getElementById('resultado');
+    const cards = document.querySelectorAll('.card');
+
+    function mostrarInfo(index) {
+      const personaje = personajes[index];
+      resultado.style.opacity = '0';
+      setTimeout(() => {
+        resultado.innerHTML = `
+          <h3>${personaje.nombre}</h3>
+          <p>${personaje.detalle}</p>
+          <img src="${personaje.imagen}" alt="${personaje.nombre}" />
+        `;
+        resultado.style.opacity = '1';
+      }, 300);
+    }
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
