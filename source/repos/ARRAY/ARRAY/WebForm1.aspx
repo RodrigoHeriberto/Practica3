@@ -16,7 +16,7 @@
                 <asp:TextBox ID="txtIndex" runat="server"></asp:TextBox>
             </p>
                 <asp:Button ID="btnLookup" runat="server" Text="Lookup" OnClick="btnLookup_Click" />
-                <asp:Label ID="Label1" runat="server" Text="Racquets"></asp:Label>
+                <asp:Label ID="lblCategory" runat="server" Text="Racquets"></asp:Label>
         </div>
     </form>
 </body>
